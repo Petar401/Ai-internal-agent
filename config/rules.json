@@ -1,0 +1,89 @@
+{
+  "version": "0.1.0",
+  "description": "Business rules for the Internal Document Intake Agent. Edit this file to change classification heuristics, required documents, routing queues, and exception thresholds without modifying code.",
+  "confidence": {
+    "autoRouteThreshold": 0.78,
+    "manualReviewThreshold": 0.55
+  },
+  "caseTypes": {
+    "insurance_claim": {
+      "label": "Insurance Claim",
+      "queue": "claims",
+      "keywords": ["claim", "policy", "incident", "loss", "damage", "claimant", "settlement"],
+      "requiredFields": ["customer_name", "policy_number", "claim_reference"],
+      "requiredDocuments": ["claim_form"],
+      "supportingDocuments": ["proof_of_address", "incident_report"]
+    },
+    "private_pension": {
+      "label": "Private Pension",
+      "queue": "pensions",
+      "keywords": ["pension", "transfer", "annuity", "retirement", "drawdown", "scheme"],
+      "requiredFields": ["customer_name", "date_of_birth", "pension_account_reference"],
+      "requiredDocuments": ["pension_transfer_form"],
+      "supportingDocuments": ["proof_of_id"]
+    },
+    "deceased_account_transfer": {
+      "label": "Deceased Customer Account Transfer",
+      "queue": "bereavement",
+      "keywords": ["deceased", "death", "bereavement", "executor", "probate", "estate"],
+      "requiredFields": ["customer_name", "date_of_birth", "date_of_death", "policy_number"],
+      "requiredDocuments": ["death_certificate", "proof_of_id"],
+      "supportingDocuments": ["grant_of_probate"]
+    },
+    "policy_amendment": {
+      "label": "Policy Amendment",
+      "queue": "policy_admin",
+      "keywords": ["amendment", "change", "update", "address change", "beneficiary"],
+      "requiredFields": ["customer_name", "policy_number"],
+      "requiredDocuments": [],
+      "supportingDocuments": ["proof_of_address"]
+    },
+    "identity_verification": {
+      "label": "Identity Verification",
+      "queue": "identity_verification",
+      "keywords": ["passport", "identity", "kyc", "verification", "driving licence", "drivers license"],
+      "requiredFields": ["customer_name", "date_of_birth"],
+      "requiredDocuments": ["proof_of_id"],
+      "supportingDocuments": ["proof_of_address"]
+    },
+    "missing_documents": {
+      "label": "Missing Documents",
+      "queue": "manual_review",
+      "keywords": ["missing", "outstanding", "incomplete"],
+      "requiredFields": [],
+      "requiredDocuments": [],
+      "supportingDocuments": []
+    },
+    "general_correspondence": {
+      "label": "General Correspondence",
+      "queue": "correspondence",
+      "keywords": ["enquiry", "query", "letter", "correspondence", "feedback", "complaint"],
+      "requiredFields": ["customer_name"],
+      "requiredDocuments": [],
+      "supportingDocuments": []
+    }
+  },
+  "queues": {
+    "claims": { "label": "Claims Team", "sla_hours": 48 },
+    "pensions": { "label": "Pensions Team", "sla_hours": 72 },
+    "bereavement": { "label": "Bereavement Team", "sla_hours": 24 },
+    "identity_verification": { "label": "Identity Verification Team", "sla_hours": 24 },
+    "policy_admin": { "label": "Policy Administration", "sla_hours": 96 },
+    "correspondence": { "label": "Correspondence Team", "sla_hours": 96 },
+    "manual_review": { "label": "Manual Review", "sla_hours": 24 }
+  },
+  "exceptions": {
+    "missing_required_document": { "severity": "high", "blocking": true },
+    "missing_required_field": { "severity": "medium", "blocking": false },
+    "low_confidence": { "severity": "medium", "blocking": false },
+    "name_mismatch": { "severity": "high", "blocking": true },
+    "duplicate_submission": { "severity": "high", "blocking": true },
+    "policy_not_found": { "severity": "high", "blocking": true },
+    "incomplete_pack": { "severity": "medium", "blocking": false }
+  },
+  "retentionLabels": {
+    "default_days": 2555,
+    "deceased_account_transfer": 3650,
+    "identity_verification": 1825
+  }
+}
